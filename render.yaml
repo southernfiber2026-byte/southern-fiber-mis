@@ -31,7 +31,7 @@ services:
         fromService:
           type: web
           name: southern-fiber-mis-api
-          property: hotsport
+          property: hostport
 
   - type: cron
     name: southern-fiber-daily-alerts
