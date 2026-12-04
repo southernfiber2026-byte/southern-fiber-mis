@@ -31,12 +31,12 @@ services:
         fromService:
           type: web
           name: southern-fiber-mis-api
-          property: url
+          property: hotsport
 
   - type: cron
     name: southern-fiber-daily-alerts
     env: node
-    plan: free
+    plan: starter
     rootDir: backend
     schedule: "0 12 * * *"
     buildCommand: npm install
