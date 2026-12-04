@@ -1,0 +1,60 @@
+services:
+  - type: web
+    name: southern-fiber-mis-api
+    env: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: southern-fiber-db
+          property: connectionString
+      - key: WHATSAPP_GROUP_PHONE
+        value: "97577347415"
+      - key: WHATSAPP_WEBHOOK_URL
+        sync: false
+      - key: WHATSAPP_API_TOKEN
+        sync: false
+
+  - type: web
+    name: southern-fiber-mis-ui
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: southern-fiber-mis-api
+          property: url
+
+  - type: cron
+    name: southern-fiber-daily-alerts
+    env: node
+    plan: free
+    rootDir: backend
+    schedule: "0 12 * * *"
+    buildCommand: npm install
+    startCommand: node src/cronAlerts.js
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: southern-fiber-db
+          property: connectionString
+      - key: WHATSAPP_GROUP_PHONE
+        value: "97577347415"
+      - key: WHATSAPP_WEBHOOK_URL
+        sync: false
+      - key: WHATSAPP_API_TOKEN
+        sync: false
+
+databases:
+  - name: southern-fiber-db
+    plan: free
+    databaseName: southern_fiber_mis
+    user: sf_admin
